@@ -1,0 +1,25 @@
+template(name="rulesTriggers")
+  h2
+    | ✨
+    | {{_ 'r-rule' }} "{{ruleNameStr}}" - {{_ 'r-add-trigger'}}
+  .triggers-content
+    .triggers-body
+      .triggers-side-menu
+        ul
+          li.active.js-set-board-triggers
+            | 📊
+          li.js-set-card-triggers
+            | 📝
+          li.js-set-checklist-triggers
+            | ✅
+      .triggers-main-body
+        if showBoardTrigger.get
+          +boardTriggers
+        else if showCardTrigger.get
+          +cardTriggers
+        else if showChecklistTrigger.get
+          +checklistTriggers
+  div.rules-back
+        button.js-goback
+          | ◀️
+          | {{_ 'back'}}

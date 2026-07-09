@@ -1,0 +1,35 @@
+template(name="settingHeaderBar")
+  h1.header-setting-menu
+    span {{_ 'admin-panel'}}
+
+  .setting-header-btns.left
+    if currentUser
+      a.setting-header-btn.settings(href="{{pathFor 'setting'}}")
+        span.emoji-icon ⚙️
+        span {{_ 'settings'}}
+
+      a.setting-header-btn.people(href="{{pathFor 'people'}}")
+        span.emoji-icon 👥
+        span {{_ 'people'}}
+
+      a.setting-header-btn.informations(href="{{pathFor 'admin-reports'}}")
+        span.emoji-icon 📋
+        span {{_ 'reports'}}
+
+      a.setting-header-btn.informations(href="{{pathFor 'attachments'}}")
+        span.emoji-icon 📎
+        span {{_ 'attachments'}}
+
+      a.setting-header-btn.informations(href="{{pathFor 'translation'}}")
+        span.emoji-icon 🔤
+        span {{_ 'translation'}}
+
+      a.setting-header-btn.informations(href="{{pathFor 'information'}}")
+        span.emoji-icon ℹ️
+        span {{_ 'info'}}
+
+    else
+      a.setting-header-btn.js-log-in(
+        title="{{_ 'log-in'}}")
+        span.emoji-icon 🚪
+        span {{_ 'log-in'}}

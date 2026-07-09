@@ -1,0 +1,8 @@
+template(name="miniboard")
+  .minicard(
+    class="minicard-{{colorClass}}")
+    .minicard-title
+      .handle
+        span.drag-handle(title="{{_ 'dragBoard'}}") ↕️
+      +viewer
+        = title

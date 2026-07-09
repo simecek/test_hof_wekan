@@ -1,0 +1,23 @@
+template(name="archivedBoards")
+  h2
+    span(title="{{_ 'archived-boards'}}") 📦
+    | {{_ 'archived-boards'}}
+
+  ul.archived-lists
+    each archivedBoards
+      li.archived-lists-item
+        div.board-header-btns
+          button.board-header-btn.js-delete-board
+            | 🗑️
+            | {{_ 'delete-board'}}
+          button.board-header-btn.js-restore-board
+            | ↩️
+            | {{_ 'restore-board'}}
+          = title
+        span {{ moment archivedAt 'LLL' }}
+    else
+      li.no-items-message {{_ 'no-archived-boards'}}
+
+template(name="boardDeletePopup")
+  p {{_ 'delete-board-confirm-popup'}}
+  button.js-confirm.negate.full(type="submit") {{_ 'delete'}}

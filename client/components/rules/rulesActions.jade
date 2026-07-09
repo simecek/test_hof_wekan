@@ -1,0 +1,29 @@
+template(name="rulesActions")
+  h2
+    | ✨
+    | {{_ 'r-rule' }} "{{ruleNameStr}}" - {{_ 'r-add-action'}}
+  .triggers-content
+    .triggers-body
+      .triggers-side-menu
+        ul
+          li.active.js-set-board-actions
+            | 📊
+          li.js-set-card-actions
+            | 📝
+          li.js-set-checklist-actions
+            | ✅
+          li.js-set-mail-actions
+            | @
+      .triggers-main-body
+        if $eq currentActions.get 'board'
+          +boardActions(ruleName=data.ruleName triggerVar=data.triggerVar)
+        else if $eq currentActions.get 'card'
+          +cardActions(ruleName=data.ruleName triggerVar=data.triggerVar)
+        else if $eq currentActions.get 'checklist'
+          +checklistActions(ruleName=data.ruleName triggerVar=data.triggerVar)
+        else if $eq currentActions.get 'mail'
+          +mailActions(ruleName=data.ruleName triggerVar=data.triggerVar)
+  div.rules-back
+        button.js-goback
+          | ◀️
+          | {{_ 'back'}}

@@ -1,0 +1,1 @@
+snapcraft upload $1
